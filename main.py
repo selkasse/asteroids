@@ -41,7 +41,7 @@ def main():
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                return
+               return
 
         tick_value = clock.tick(60)
         dt = tick_value / 1000
@@ -55,6 +55,11 @@ def main():
         for asteroid in asteroids:
             if asteroid.collides_with(player):
                 sys.exit("Game over!")
+
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    shot.kill()
+                    asteroid.kill()
 
         pygame.display.flip()
 
