@@ -22,7 +22,8 @@ class Player(CircleShape):
     def shoot(self):
         self.timer = PLAYER_SHOOT_COOLDOWN
 
-        shot = Shot(self.position, SHOT_RADIUS)
+        #shot = Shot(self.position, SHOT_RADIUS)
+        shot = Shot(self.position.x, self.position.y)
 
         vector = pygame.Vector2(0,1)
         shot.velocity = pygame.math.Vector2.rotate(vector, self.rotation) * PLAYER_SHOOT_SPEED 
